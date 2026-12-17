@@ -68,16 +68,18 @@ raster data.
   features algorithm has been modified to use more robust measures of
   curvature based on the suggestions of Minár et al. (2020).
 
-$$Z = aX^{2} + bY^{2} + cXY + dX + eY + f$$
+``` math
+Z = aX^2 + bY^2 +cXY+ dX +eY +f
+```
 
 ![](../reference/figures/Qfit_annotated.png)
 
 Figure adapted from Walbridge et al., (2018)
 
-- `Pfit` - Calculates multiscale slope and aspect aspect by fitting a
-  planar surface to the focal window using ordinary least squares. This
-  will provide equivalent results to using a quadratic fit (Jones, 1998)
-  but is less computationally expensive.
+- `Pfit` - Calculates multiscale slope and aspect by fitting a planar
+  surface to the focal window using ordinary least squares. This will
+  provide equivalent results to using a quadratic fit (Jones, 1998) but
+  is less computationally expensive.
 
 #### Roughness
 
@@ -100,13 +102,21 @@ Figure adapted from Sappington et al. (2007)
 
 Figure adapted from Habib (2021)
 
-$$\text{VRM} = 1 - \frac{\sqrt{(\sum x)^{2} + (\sum y)^{2} + (\sum z)^{2}}}{N}$$
+``` math
+\text{VRM} = 1- \frac{\sqrt{\bigg(\sum x\bigg)^2+\bigg(\sum y\bigg)^2+\bigg(\sum z\bigg)^2}}{N}
+```
 
-$$x = sin\left( \text{slope} \right)*sin\left( \text{aspect} \right)$$
+``` math
+x = sin(\text{slope})*sin(\text{aspect})
+```
 
-$$y = sin\left( \text{slope} \right)*cos\left( \text{aspect} \right)$$
+``` math
+y=sin(\text{slope})*cos(\text{aspect})
+```
 
-$$z = cos\left( \text{slope} \right)$$
+``` math
+z=cos(\text{slope})
+```
 
 - `SAPA` - Calculates the Surface Area to Planar Area (Jenness, 2004).
   Rougher surfaces will have a greater surface area to planar area
@@ -116,7 +126,7 @@ $$z = cos\left( \text{slope} \right)$$
   linear distance (tape measure distance; Risk, 1972). Additionally,
   planar area can be corrected for slope by dividing the product of the
   x and y resolution by the cosine of slope (Du Preez 2015). The metric
-  by Jenness (2004) and De Preez (2015) works at the per cell level (1x1
+  by Jenness (2004) and Du Preez (2015) works at the per cell level (1x1
   cell). This function generalizes this method to multiple scales by
   summing the surface areas within the focal window and adjusting the
   planar area of the focal window using multi-scale slope (Ilich et al.,
@@ -168,20 +178,20 @@ focal cell minus the value of a reference elevation which is often the
 mean of included values in the focal window but could also be other
 functions such as the median, min, or max of included values. Positive
 values indicate local topographic highs and negative values indicate
-lows.Relative Position can be expressed in units of the input DTM raster
-or can standardized relative to the local topography by dividing by the
-standard deviation or range of included elevation values in the focal
-window.
+lows. Relative Position can be expressed in units of the input DTM
+raster or can be standardized relative to the local topography by
+dividing by the standard deviation or range of included elevation values
+in the focal window.
 
 - `RelPos` - A flexible and general purpose function to calculate
   relative position using a rectangular, circular, annulus, or custom
   shaped focal window and various functions of the included values as
-  the reference height All other relative position functions are calls
+  the reference height. All other relative position functions are calls
   to `RelPos` with different default parameter values.
 
 - `TPI` - Topographic Position Index (Weiss, 2001) is the difference
   between the value of a focal cell and the mean of the surrounding
-  cells (i.e. the central cell is excluded from focal opertaions) within
+  cells (i.e. the central cell is excluded from focal operations) within
   a rectangular or circular focal window.
 
 - `DMV` - Difference from Mean Value (Lecours et al., 2017; Wilson, and
@@ -225,22 +235,25 @@ exclude (NA’s).
 **Load packages**
 
 ``` r
+
 library(MultiscaleDTM) #Load MultiscaleDTM package
 ```
 
 **See package help page**
 
 ``` r
+
 help(package="MultiscaleDTM")
 ```
 
 **Read in Data**
 
 Typically raster data would be loaded into R via `terra` package’s
-`rast` function. We will use instead load a georeferenced version of R’s
+`rast` function. We will instead use a georeferenced version of R’s
 built in volcano data set using the `erupt` function.
 
 ``` r
+
 r<- erupt()
 ```
 
@@ -249,16 +262,18 @@ r<- erupt()
 #### Slope, Aspect, and Curvature
 
 ``` r
+
 slp_asp<- SlpAsp(r = r, w = c(5,5), unit = "degrees", method = "queen", metrics = c("slope", "aspect", "eastness", "northness"), na.rm=TRUE)
 ```
 
 ![](README_files/figure-html/SlpAsp-1.png)
 
 ``` r
+
 qmetrics<- Qfit(r, w = c(5,5), unit = "degrees", metrics = c("elev", "qslope", "qaspect", "qeastness", "qnorthness", "profc", "planc", "twistc", "meanc", "maxc", "minc", "features"), na.rm = TRUE)
 ```
 
-![](../reference/figures/qmetrics.jpg)
+![](../reference/figures/qmetrics.png)
 
 To explore these measures in an interactive environment use
 [`explore_terrain()`](https://ailich.github.io/MultiscaleDTM/reference/explore_terrain.md)
@@ -268,24 +283,28 @@ or go to this
 #### Roughness
 
 ``` r
+
 vrm<- VRM(r, w=c(5,5), na.rm = TRUE)
 ```
 
 ![](README_files/figure-html/VRM-1.png)
 
 ``` r
+
 sapa<- SAPA(r, w=c(5,5), slope_correction = TRUE, na.rm=TRUE)
 ```
 
 ![](README_files/figure-html/SAPA-1.png)
 
 ``` r
+
 adj_SD<- AdjSD(r, w=c(5,5), na.rm = TRUE)
 ```
 
 ![](README_files/figure-html/AdjSD-1.png)
 
 ``` r
+
 rie<- RIE(r, w=c(5,5), na.rm = TRUE)
 ```
 
@@ -297,38 +316,43 @@ Note, the “s” at the start of some names indicates the attribute has
 been standardized based on local topography.
 
 ``` r
+
 rp<- RelPos(r, w=matrix(data = c(1,NA,1), nrow = 3, ncol=3), shape = "custom", fun = "median", na.rm = TRUE)
 ```
 
 ![](README_files/figure-html/RP-1.png)
 
 ``` r
+
 tpi<- TPI(r, w=c(5,5), shape= "rectangle", na.rm = TRUE)
 ```
 
 ![](README_files/figure-html/TPI-1.png)
 
 ``` r
+
 dmv<- DMV(r, w=2, shape= "circle", na.rm = TRUE, stand="range")
 ```
 
 ![](README_files/figure-html/DMV-1.png)
 
 ``` r
+
 bpi<- BPI(r, w = c(4,6), unit = "cell", stand= "sd", na.rm = TRUE)
 ```
 
 ![](README_files/figure-html/BPI-1.png)
 
-Circle and annulus windows for can be specified in either cell units
-(number of raster cells) or in map units (e.g. meters) which can be
-useful if your x and y resolutions are not equal. Additionally, the
-function `circle_window` and `annulus_window` can be used to verify that
-you are specifying your window correctly (NA’s are excluded cells and
-1’s are included cells) and can be directly supplied to the `w` argument
+Circle and annulus windows can be specified in either cell units (number
+of raster cells) or in map units (e.g. meters) which can be useful if
+your x and y resolutions are not equal. Additionally, the function
+`circle_window` and `annulus_window` can be used to verify that you are
+specifying your window correctly (NA’s are excluded cells and 1’s are
+included cells) and can be directly supplied to the `w` argument
 instead.
 
 ``` r
+
 annulus_window(radius = c(4,6), unit = "cell")
 #>       [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10] [,11] [,12] [,13]
 #>  [1,]   NA   NA   NA   NA   NA   NA    1   NA   NA    NA    NA    NA    NA
@@ -353,6 +377,7 @@ annulus_window(radius = c(4,6), unit = "cell")
 ```
 
 ``` r
+
 bpi2<- BPI(r, w = annulus_window(radius = c(4,6), unit = "cell"), stand= "sd", na.rm = TRUE) # equivalent to BPI code from earlier
 ```
 

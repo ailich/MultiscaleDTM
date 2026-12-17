@@ -13,6 +13,12 @@ explore_terrain()
 
 No return value, launches Shiny app.
 
+## Details
+
+This function requires the 'shiny' and 'rgl' packages. They are listed
+in Suggests rather than Imports so that they are only loaded when the
+app is launched, not when MultiscaleDTM is loaded.
+
 ## References
 
 Evans, I.S., 1980. An integrated system of terrain analysis and slope
