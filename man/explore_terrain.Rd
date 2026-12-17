@@ -12,6 +12,9 @@ No return value, launches Shiny app.
 \description{
 Interactive Shiny app to look at terrain attributes based on a surface fit using a Wood/Evans Quadratic Equation: Z =ax^2+by^2+cxy+dx+ey(+f)
 }
+\details{
+This function requires the 'shiny' and 'rgl' packages. They are listed in Suggests rather than Imports so that they are only loaded when the app is launched, not when MultiscaleDTM is loaded.
+}
 \references{
 Evans, I.S., 1980. An integrated system of terrain analysis and slope mapping. Zeitschrift f¨ur Geomorphologic Suppl-Bd 36, 274–295.
 

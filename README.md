@@ -1,7 +1,7 @@
 README
 ================
 Alexander Ilich
-November 25, 2025
+December 17, 2026
 
 # MultiscaleDTM
 
@@ -82,10 +82,10 @@ $$
 
 Figure adapted from Walbridge et al., (2018)
 
-- `Pfit` - Calculates multiscale slope and aspect aspect by fitting a
-  planar surface to the focal window using ordinary least squares. This
-  will provide equivalent results to using a quadratic fit (Jones, 1998)
-  but is less computationally expensive.
+- `Pfit` - Calculates multiscale slope and aspect by fitting a planar
+  surface to the focal window using ordinary least squares. This will
+  provide equivalent results to using a quadratic fit (Jones, 1998) but
+  is less computationally expensive.
 
 ### Roughness
 
@@ -132,7 +132,7 @@ $$
   linear distance (tape measure distance; Risk, 1972). Additionally,
   planar area can be corrected for slope by dividing the product of the
   x and y resolution by the cosine of slope (Du Preez 2015). The metric
-  by Jenness (2004) and De Preez (2015) works at the per cell level (1x1
+  by Jenness (2004) and Du Preez (2015) works at the per cell level (1x1
   cell). This function generalizes this method to multiple scales by
   summing the surface areas within the focal window and adjusting the
   planar area of the focal window using multi-scale slope (Ilich et al.,
@@ -184,20 +184,20 @@ focal cell minus the value of a reference elevation which is often the
 mean of included values in the focal window but could also be other
 functions such as the median, min, or max of included values. Positive
 values indicate local topographic highs and negative values indicate
-lows.Relative Position can be expressed in units of the input DTM raster
-or can standardized relative to the local topography by dividing by the
-standard deviation or range of included elevation values in the focal
-window.
+lows. Relative Position can be expressed in units of the input DTM
+raster or can be standardized relative to the local topography by
+dividing by the standard deviation or range of included elevation values
+in the focal window.
 
 - `RelPos` - A flexible and general purpose function to calculate
   relative position using a rectangular, circular, annulus, or custom
   shaped focal window and various functions of the included values as
-  the reference height All other relative position functions are calls
+  the reference height. All other relative position functions are calls
   to `RelPos` with different default parameter values.
 
 - `TPI` - Topographic Position Index (Weiss, 2001) is the difference
   between the value of a focal cell and the mean of the surrounding
-  cells (i.e. the central cell is excluded from focal opertaions) within
+  cells (i.e. the central cell is excluded from focal operations) within
   a rectangular or circular focal window.
 
 - `DMV` - Difference from Mean Value (Lecours et al., 2017; Wilson, and
@@ -253,7 +253,7 @@ help(package="MultiscaleDTM")
 **Read in Data**
 
 Typically raster data would be loaded into R via `terra` package’s
-`rast` function. We will use instead load a georeferenced version of R’s
+`rast` function. We will instead use a georeferenced version of R’s
 built in volcano data set using the `erupt` function.
 
 ``` r
@@ -274,7 +274,7 @@ slp_asp<- SlpAsp(r = r, w = c(5,5), unit = "degrees", method = "queen", metrics 
 qmetrics<- Qfit(r, w = c(5,5), unit = "degrees", metrics = c("elev", "qslope", "qaspect", "qeastness", "qnorthness", "profc", "planc", "twistc", "meanc", "maxc", "minc", "features"), na.rm = TRUE)
 ```
 
-<img src="man/figures/qmetrics.jpg" width="100%">
+<img src="man/figures/qmetrics.png" width="100%">
 
 To explore these measures in an interactive environment use
 `explore_terrain()` or go to this
@@ -335,12 +335,12 @@ bpi<- BPI(r, w = c(4,6), unit = "cell", stand= "sd", na.rm = TRUE)
 
 ![](man/figures/README-BPI-1.png)<!-- -->
 
-Circle and annulus windows for can be specified in either cell units
-(number of raster cells) or in map units (e.g. meters) which can be
-useful if your x and y resolutions are not equal. Additionally, the
-function `circle_window` and `annulus_window` can be used to verify that
-you are specifying your window correctly (NA’s are excluded cells and
-1’s are included cells) and can be directly supplied to the `w` argument
+Circle and annulus windows can be specified in either cell units (number
+of raster cells) or in map units (e.g. meters) which can be useful if
+your x and y resolutions are not equal. Additionally, the function
+`circle_window` and `annulus_window` can be used to verify that you are
+specifying your window correctly (NA’s are excluded cells and 1’s are
+included cells) and can be directly supplied to the `w` argument
 instead.
 
 ``` r

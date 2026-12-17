@@ -15,3 +15,5 @@ BuildDocs.R
 ^doc$
 ^Meta$
 man/figures/sub_qfit*.png
+^\.positai$
+^\.claude$
