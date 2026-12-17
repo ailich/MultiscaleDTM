@@ -1,14 +1,14 @@
-# --------------------------------------------
-# CITATION file created with {cffr} R package
+# ------------------------------------------------
+# CITATION.cff file created with {cffr} R package
 # See also: https://docs.ropensci.org/cffr/
-# --------------------------------------------
+# ------------------------------------------------
  
 cff-version: 1.2.0
 message: 'To cite package "MultiscaleDTM" in publications use:'
 type: software
 license: GPL-3.0-or-later
 title: 'MultiscaleDTM: Multi-Scale Geomorphometric Terrain Attributes'
-version: 1.0.1
+version: 1.0.2
 doi: 10.1111/tgis.13067
 identifiers:
 - type: doi
@@ -70,8 +70,7 @@ references:
   doi: 10.5281/zenodo.5548338
   url: https://github.com/ailich/MultiscaleDTM
 - type: software
-  title: terra
-  abstract: 'terra: Spatial Data Analysis'
+  title: 'terra: Spatial Data Analysis'
   notes: Depends
   url: https://rspatial.org/
   repository: https://CRAN.R-project.org/package=terra
@@ -80,12 +79,26 @@ references:
     given-names: Robert J.
     email: r.hijmans@gmail.com
     orcid: https://orcid.org/0000-0001-5872-2872
-  year: '2025'
+  - family-names: Brown
+    given-names: Andrew
+    orcid: https://orcid.org/0000-0002-4565-533X
+  - family-names: Barbosa
+    given-names: A. Márcia
+    orcid: https://orcid.org/0000-0001-8972-7713
+  - family-names: Cordano
+    given-names: Emanuele
+    orcid: https://orcid.org/0000-0002-3508-5898
+  - family-names: Dyba
+    given-names: Krzysztof
+    orcid: https://orcid.org/0000-0002-8614-3816
+  - family-names: Sumner
+    given-names: Michael D.
+    orcid: https://orcid.org/0000-0002-2471-7511
+  year: '2026'
   doi: 10.32614/CRAN.package.terra
   version: '>= 1.7.46'
 - type: software
-  title: Rcpp
-  abstract: 'Rcpp: Seamless R and C++ Integration'
+  title: 'Rcpp: Seamless R and C++ Integration'
   notes: LinkingTo
   url: https://www.rcpp.org
   repository: https://CRAN.R-project.org/package=Rcpp
@@ -116,11 +129,10 @@ references:
     orcid: https://orcid.org/0000-0001-8316-9503
   - family-names: Chambers
     given-names: John
-  year: '2025'
+  year: '2026'
   doi: 10.32614/CRAN.package.Rcpp
 - type: software
-  title: RcppArmadillo
-  abstract: 'RcppArmadillo: ''Rcpp'' Integration for the ''Armadillo'' Templated Linear
+  title: 'RcppArmadillo: ''Rcpp'' Integration for the ''Armadillo'' Templated Linear
     Algebra Library'
   notes: LinkingTo
   url: https://dirk.eddelbuettel.com/code/rcpp.armadillo.html
@@ -141,11 +153,10 @@ references:
   - family-names: Sanderson
     given-names: Conrad
     orcid: https://orcid.org/0000-0002-0049-4501
-  year: '2025'
+  year: '2026'
   doi: 10.32614/CRAN.package.RcppArmadillo
 - type: software
-  title: raster
-  abstract: 'raster: Geographic Data Analysis and Modeling'
+  title: 'raster: Geographic Data Analysis and Modeling'
   notes: Imports
   url: https://rspatial.org/raster
   repository: https://CRAN.R-project.org/package=raster
@@ -157,8 +168,7 @@ references:
   year: '2025'
   doi: 10.32614/CRAN.package.raster
 - type: software
-  title: dplyr
-  abstract: 'dplyr: A Grammar of Data Manipulation'
+  title: 'dplyr: A Grammar of Data Manipulation'
   notes: Imports
   url: https://dplyr.tidyverse.org
   repository: https://CRAN.R-project.org/package=dplyr
@@ -179,85 +189,22 @@ references:
     given-names: Davis
     email: davis@posit.co
     orcid: https://orcid.org/0000-0003-4777-038X
-  year: '2025'
+  year: '2026'
   doi: 10.32614/CRAN.package.dplyr
 - type: software
-  title: shiny
-  abstract: 'shiny: Web Application Framework for R'
-  notes: Imports
-  url: https://shiny.posit.co/
-  repository: https://CRAN.R-project.org/package=shiny
-  authors:
-  - family-names: Chang
-    given-names: Winston
-    email: winston@posit.co
-    orcid: https://orcid.org/0000-0002-1576-2126
-  - family-names: Cheng
-    given-names: Joe
-    email: joe@posit.co
-  - family-names: Allaire
-    given-names: JJ
-    email: jj@posit.co
-  - family-names: Sievert
-    given-names: Carson
-    email: carson@posit.co
-    orcid: https://orcid.org/0000-0002-4958-2844
-  - family-names: Schloerke
-    given-names: Barret
-    email: barret@posit.co
-    orcid: https://orcid.org/0000-0001-9986-114X
-  - family-names: Xie
-    given-names: Yihui
-    email: yihui@posit.co
-  - family-names: Allen
-    given-names: Jeff
-  - family-names: McPherson
-    given-names: Jonathan
-    email: jonathan@posit.co
-  - family-names: Dipert
-    given-names: Alan
-  - family-names: Borges
-    given-names: Barbara
-  year: '2025'
-  doi: 10.32614/CRAN.package.shiny
-- type: software
-  title: rgl
-  abstract: 'rgl: 3D Visualization Using OpenGL'
-  notes: Imports
-  url: https://dmurdoch.github.io/rgl/
-  repository: https://CRAN.R-project.org/package=rgl
-  authors:
-  - family-names: Murdoch
-    given-names: Duncan
-    email: murdoch.duncan@gmail.com
-  - family-names: Adler
-    given-names: Daniel
-    email: dadler@dyncall.org
-  year: '2025'
-  doi: 10.32614/CRAN.package.rgl
-- type: software
-  title: stats
-  abstract: 'R: A Language and Environment for Statistical Computing'
+  title: 'R: A Language and Environment for Statistical Computing'
   notes: Imports
   authors:
   - name: R Core Team
+    website: https://ror.org/02zz1nj61
   institution:
     name: R Foundation for Statistical Computing
+    website: https://ror.org/05qewa988
     address: Vienna, Austria
-  year: '2025'
+  year: '2026'
+  doi: 10.32614/R.manuals
 - type: software
-  title: utils
-  abstract: 'R: A Language and Environment for Statistical Computing'
-  notes: Imports
-  authors:
-  - name: R Core Team
-  institution:
-    name: R Foundation for Statistical Computing
-    address: Vienna, Austria
-  year: '2025'
-- type: software
-  title: knitr
-  abstract: 'knitr: A General-Purpose Package for Dynamic Report Generation in R'
+  title: 'knitr: A General-Purpose Package for Dynamic Report Generation in R'
   notes: Suggests
   url: https://yihui.org/knitr/
   repository: https://CRAN.R-project.org/package=knitr
@@ -266,11 +213,10 @@ references:
     given-names: Yihui
     email: xie@yihui.name
     orcid: https://orcid.org/0000-0003-0645-5666
-  year: '2025'
+  year: '2026'
   doi: 10.32614/CRAN.package.knitr
 - type: software
-  title: rmarkdown
-  abstract: 'rmarkdown: Dynamic Documents for R'
+  title: 'rmarkdown: Dynamic Documents for R'
   notes: Suggests
   url: https://pkgs.rstudio.com/rmarkdown/
   repository: https://CRAN.R-project.org/package=rmarkdown
@@ -310,11 +256,10 @@ references:
     given-names: Richard
     email: rich@posit.co
     orcid: https://orcid.org/0000-0003-3925-190X
-  year: '2025'
+  year: '2026'
   doi: 10.32614/CRAN.package.rmarkdown
 - type: software
-  title: tmap
-  abstract: 'tmap: Thematic Maps'
+  title: 'tmap: Thematic Maps'
   notes: Suggests
   url: https://r-tmap.github.io/tmap/
   repository: https://CRAN.R-project.org/package=tmap
@@ -322,11 +267,10 @@ references:
   - family-names: Tennekes
     given-names: Martijn
     email: mtennekes@gmail.com
-  year: '2025'
+  year: '2026'
   doi: 10.32614/CRAN.package.tmap
 - type: software
-  title: colorRamps
-  abstract: 'colorRamps: Builds Color Tables'
+  title: 'colorRamps: Builds Color Tables'
   notes: Suggests
   repository: https://CRAN.R-project.org/package=colorRamps
   authors:
@@ -334,11 +278,10 @@ references:
     given-names: Tim
     email: tkeitt@gmail.com
     orcid: https://orcid.org/0000-0002-4587-1083
-  year: '2025'
+  year: '2024'
   doi: 10.32614/CRAN.package.colorRamps
 - type: software
-  title: cowplot
-  abstract: 'cowplot: Streamlined Plot Theme and Plot Annotations for ''ggplot2'''
+  title: 'cowplot: Streamlined Plot Theme and Plot Annotations for ''ggplot2'''
   notes: Suggests
   url: https://wilkelab.org/cowplot/
   repository: https://CRAN.R-project.org/package=cowplot
@@ -350,8 +293,7 @@ references:
   year: '2025'
   doi: 10.32614/CRAN.package.cowplot
 - type: software
-  title: magick
-  abstract: 'magick: Advanced Graphics and Image-Processing in R'
+  title: 'magick: Advanced Graphics and Image-Processing in R'
   notes: Suggests
   url: https://docs.ropensci.org/magick/
   repository: https://CRAN.R-project.org/package=magick
@@ -360,11 +302,66 @@ references:
     given-names: Jeroen
     email: jeroenooms@gmail.com
     orcid: https://orcid.org/0000-0002-4035-0289
-  year: '2025'
+  year: '2026'
   doi: 10.32614/CRAN.package.magick
 - type: software
-  title: testthat
-  abstract: 'testthat: Unit Testing for R'
+  title: 'shiny: Web Application Framework for R'
+  notes: Suggests
+  url: https://shiny.posit.co/
+  repository: https://CRAN.R-project.org/package=shiny
+  authors:
+  - family-names: Chang
+    given-names: Winston
+    email: winston@posit.co
+    orcid: https://orcid.org/0000-0002-1576-2126
+  - family-names: Cheng
+    given-names: Joe
+    email: joe@posit.co
+  - family-names: Allaire
+    given-names: JJ
+    email: jj@posit.co
+  - family-names: Sievert
+    given-names: Carson
+    email: carson@posit.co
+    orcid: https://orcid.org/0000-0002-4958-2844
+  - family-names: Schloerke
+    given-names: Barret
+    email: barret@posit.co
+    orcid: https://orcid.org/0000-0001-9986-114X
+  - family-names: Aden-Buie
+    given-names: Garrick
+    email: garrick@adenbuie.com
+    orcid: https://orcid.org/0000-0002-7111-0077
+  - family-names: Xie
+    given-names: Yihui
+    email: yihui@posit.co
+  - family-names: Allen
+    given-names: Jeff
+  - family-names: McPherson
+    given-names: Jonathan
+    email: jonathan@posit.co
+  - family-names: Dipert
+    given-names: Alan
+  - family-names: Borges
+    given-names: Barbara
+  year: '2026'
+  doi: 10.32614/CRAN.package.shiny
+- type: software
+  title: 'rgl: 3D Visualization Using OpenGL'
+  notes: Suggests
+  url: https://dmurdoch.github.io/rgl/
+  repository: https://CRAN.R-project.org/package=rgl
+  authors:
+  - family-names: Murdoch
+    given-names: Duncan
+    email: murdoch.duncan@gmail.com
+  - family-names: Adler
+    given-names: Daniel
+    email: dadler@dyncall.org
+  year: '2026'
+  doi: 10.32614/CRAN.package.rgl
+- type: software
+  title: 'testthat: Unit Testing for R'
   notes: Suggests
   url: https://testthat.r-lib.org
   repository: https://CRAN.R-project.org/package=testthat
@@ -372,7 +369,7 @@ references:
   - family-names: Wickham
     given-names: Hadley
     email: hadley@posit.co
-  year: '2025'
+  year: '2026'
   doi: 10.32614/CRAN.package.testthat
   version: '>= 3.0.0'
 
